@@ -1,150 +1,744 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portofolio – Sefira Amelia Prucha</title>
-<meta name="claude:search" content="Situs portofolio mahasiswa Ilmu Komputer Universitas Lampung. Menampilkan proyek unggulan RadiaPrep (aplikasi web pengolahan citra digital), simulasi Flowgorithm, analisis teknis, proyek kuliah lain, dan keterampilan. Ada demo pengolahan citra interaktif. Tampilan bergaya dasbor radiologi, mode gelap dan terang.">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f3f8fb;--card:#fff;--ink:#0c1b2d;--mut:#4d627a;--line:#d3dfe9;--acc:#0e7490;--acc2:#0d9488;--ai:#fff;--hero:#e1f1f6}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08111f;--card:#101e38;--ink:#e8f0fc;--mut:#92a7c9;--line:#22385e;--acc:#22d3ee;--acc2:#14b8a6;--ai:#04202a;--hero:#0c1830}}
-:root[data-theme="dark"]{--bg:#08111f;--card:#101e38;--ink:#e8f0fc;--mut:#92a7c9;--line:#22385e;--acc:#22d3ee;--acc2:#14b8a6;--ai:#04202a;--hero:#0c1830}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--acc)}
-.w{max-width:1040px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line);background:var(--card)}
-header .w{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.lg{font-weight:800;letter-spacing:-.02em;margin-right:auto}
-nav{display:flex;gap:4px 16px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--mut);font-weight:600;font-size:13.5px}nav a:hover{color:var(--acc)}
-button{font:inherit;cursor:pointer}
-.tg{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:5px 11px;font-size:13px}
-.hero{background:var(--hero);border-bottom:1px solid var(--line);padding:56px 0 44px}
-.eb{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:8px 0 14px;letter-spacing:-.03em;font-weight:800}
-.hero p{max-width:60ch;color:var(--mut);font-size:17px;margin:0 0 22px}
-.btn{display:inline-block;padding:10px 18px;border-radius:9px;font-weight:700;text-decoration:none;margin:0 8px 8px 0;border:1px solid var(--acc)}
-.b1{background:var(--acc);color:var(--ai)}.b2{color:var(--acc)}
-.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:26px}
-.st div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.st b{display:block;font-size:26px;color:var(--acc);line-height:1.1}.st span{font-size:12.5px;color:var(--mut)}
-section{padding:46px 0 6px}
-h2{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 0 20px;max-width:70ch}
-.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.c h3{margin:0 0 6px;font-size:15.5px}.c p{margin:0;color:var(--mut);font-size:14px}
-.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:0 6px 6px 0}
-.demo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
-canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#000;display:block}
-label{display:block;font-weight:600;font-size:13px;margin:0 0 4px;color:var(--mut)}
-select,input[type=range]{width:100%;margin-bottom:14px;font:inherit;accent-color:var(--acc)}
-select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-#nt{font-size:13.5px;color:var(--mut);margin:0}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:420px;background:var(--card)}
-th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:14px}th{background:var(--hero)}
-ul.k{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:13.5px}
-footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 30px;color:var(--mut);font-size:13.5px}
-@media(max-width:700px){.demo{grid-template-columns:minmax(0,1fr)}.hero{padding:38px 0 30px}}
-</style></head><body>
-<header><div class="w"><span class="lg" id="nm"></span>
-<nav><a href="#proyek">Proyek</a><a href="#demo">Demo</a><a href="#analisis">Analisis</a><a href="#flow">Flowgorithm</a><a href="#lain">Proyek lain</a><a href="#skill">Keterampilan</a></nav>
-<button class="tg" id="tg" type="button" aria-label="Ganti tema">Tema</button></div></header>
+<html lang="id">
 
-<div class="hero"><div class="w">
-<div class="eb">Portofolio mahasiswa · Ilmu Komputer · Universitas Lampung</div>
-<h1 id="h1"></h1>
-<p>Mahasiswa semester 3 yang suka membangun aplikasi, memahami algoritma di baliknya, lalu mendokumentasikan prosesnya lewat kode, flowchart, dan video.</p>
-<a class="btn b1" href="#proyek">Lihat proyek unggulan</a><a class="btn b2" href="#kontak">Kontak</a>
-<div class="st"><div><b>9</b><span>kategori pengolahan citra</span></div><div><b>30</b><span>metode di satu aplikasi</span></div><div><b>7</b><span>flowchart disimulasikan di Flowgorithm</span></div><div><b>0</b><span>library pengolah citra dipakai</span></div></div>
-</div></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portofolio – Sefira Amelia Prucha</title>
+  <meta name="claude:search" content="Situs portofolio mahasiswa Ilmu Komputer Universitas Lampung. Menampilkan proyek unggulan RadiaPrep (aplikasi web pengolahan citra digital), simulasi Flowgorithm, analisis teknis, proyek kuliah lain, dan keterampilan. Ada demo pengolahan citra interaktif. Tampilan bergaya dasbor radiologi, mode gelap dan terang.">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 
-<main class="w">
-<section id="proyek"><h2>Proyek unggulan: RadiaPrep</h2>
-<p class="sub">Aplikasi web pengolahan citra digital untuk UAS Pengolahan Citra Digital 2026, dikerjakan secara mandiri. Berawal dari proyek UAP kelompok untuk pra-pemrosesan citra rontgen, lalu dikembangkan menjadi aplikasi lengkap. Pengguna bisa mengunggah citra sendiri atau memakai citra contoh, memilih metode dan parameter, lalu melihat hasil, histogram, dan keterangan metode secara langsung. Hanya untuk edukasi, bukan alat diagnosis.</p>
-<span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Vanilla JavaScript</span><span class="tag">Canvas API</span><span class="tag">ImageData</span><span class="tag">Flowgorithm</span><span class="tag">Tanpa OpenCV/Jimp/CamanJS</span>
-<div class="gr" style="margin-top:12px">
-<div class="c"><h3>Konversi warna</h3><p>Grayscale, biner (manual dan Otsu), HSV, YCbCr.</p></div>
-<div class="c"><h3>Operasi aritmetika</h3><p>Penjumlahan, pengurangan, perkalian, pembagian dua citra.</p></div>
-<div class="c"><h3>Operasi logika</h3><p>AND, OR, XOR, NOT, termasuk penggunaan citra biner sebagai masker.</p></div>
-<div class="c"><h3>Operasi intensitas dan ambang</h3><p>Brightness, contrast, negative; ambang global dan adaptive berbasis integral image.</p></div>
-<div class="c"><h3>Histogram</h3><p>Tampilan grayscale, RGB, normalisasi; stretching dan matching.</p></div>
-<div class="c"><h3>Transformasi geometri</h3><p>Translasi, rotasi, scaling, flipping dengan pemetaan balik.</p></div>
-<div class="c"><h3>Penapisan spasial</h3><p>Gaussian (low-pass) dan high-pass sharpening, dengan Mean dan Box sebagai pembanding.</p></div>
-<div class="c"><h3>Bonus pemampatan</h3><p>JPEG (DCT dan kuantisasi) dibandingkan dengan RLE dan Huffman.</p></div>
-</div></section>
+  <style>
+    /* ===== Variabel warna dan tema ===== */
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f3f8fb;
+      --card: #fff;
+      --ink: #0c1b2d;
+      --mut: #4d627a;
+      --line: #d3dfe9;
+      --acc: #0e7490;
+      --acc2: #0d9488;
+      --ai: #fff;
+      --hero: #e1f1f6;
+    }
 
-<section id="demo"><h2>Coba langsung</h2>
-<p class="sub">Demo kecil dengan citra buatan (tanpa berkas luar). Rumusnya sama dengan yang dipakai di RadiaPrep.</p>
-<div class="demo"><canvas id="cv" width="320" height="200" aria-label="Citra demo"></canvas>
-<div><label for="md">Metode</label><select id="md"><option value="asli">Citra asli</option><option value="gray">Grayscale</option><option value="neg">Image negative</option><option value="bin">Biner (ambang manual)</option><option value="bri">Brightness</option></select>
-<label for="sl">Nilai parameter: <span id="sv">128</span></label><input type="range" id="sl" min="0" max="255" value="128">
-<p id="nt"></p></div></div></section>
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #08111f;
+        --card: #101e38;
+        --ink: #e8f0fc;
+        --mut: #92a7c9;
+        --line: #22385e;
+        --acc: #22d3ee;
+        --acc2: #14b8a6;
+        --ai: #04202a;
+        --hero: #0c1830;
+      }
+    }
 
-<section id="analisis"><h2>Analisis dan temuan</h2>
-<p class="sub">Selain membangun, saya menguji algoritma terhadap teori. Berikut temuan dari menganalisis kode RadiaPrep.</p>
-<div class="gr">
-<div class="c"><h3>Galat skala DCT</h3><p>Basis DCT berskala √2 terlalu besar sehingga rekonstruksi 4 kali lebih kontras dan PSNR hanya sekitar 12 dB. Setelah skala diperbaiki, PSNR turun wajar seiring kualitas.</p></div>
-<div class="c"><h3>Persentil 0 pada stretching</h3><p>Pencarian batas bawah dengan <code>findIndex</code> selalu jatuh di level 0, jadi pada persentil 0 hanya batas atas yang mengikuti nilai maksimum.</p></div>
-<div class="c"><h3>Histogram normalisasi</h3><p>Bentuk kurva sama dengan grayscale; yang berubah hanya skala sumbu tegak menjadi peluang p(i) = h(i)/N.</p></div>
-<div class="c"><h3>Verifikasi simulasi</h3><p>Hasil program Flowgorithm dicocokkan dengan fungsi di kode, misalnya Otsu memilih T=2 dan matching memetakan level ke [1, 3, 3, 3].</p></div>
-</div>
-<h3 style="margin:24px 0 8px">Contoh pengujian kompresi JPEG (satu blok 8×8)</h3>
-<div class="tw"><table><thead><tr><th>Kualitas</th><th>Koefisien nol</th><th>PSNR</th></tr></thead><tbody>
-<tr><td>95</td><td>30 dari 64</td><td>44,7 dB</td></tr><tr><td>50</td><td>54 dari 64</td><td>30,7 dB</td></tr><tr><td>10</td><td>60 dari 64</td><td>27,5 dB</td></tr></tbody></table></div>
-<p class="sub" style="margin-top:8px">Makin rendah kualitas, makin banyak koefisien menjadi nol dan makin rendah PSNR.</p></section>
+    :root[data-theme="dark"] {
+      --bg: #08111f;
+      --card: #101e38;
+      --ink: #e8f0fc;
+      --mut: #92a7c9;
+      --line: #22385e;
+      --acc: #22d3ee;
+      --acc2: #14b8a6;
+      --ai: #04202a;
+      --hero: #0c1830;
+    }
 
-<section id="flow"><h2>Flowchart yang disimulasikan</h2>
-<p class="sub">Setiap metode dijelaskan dengan flowchart, lalu disimulasikan per langkah di Flowgorithm pada data kecil agar hasilnya bisa dicocokkan dengan hitungan tangan.</p>
-<div class="gr">
-<div class="c"><h3>1. Konversi warna</h3><p>Grayscale, biner Manual/Otsu, HSV, YCbCr.</p></div>
-<div class="c"><h3>2. Operasi piksel</h3><p>Aritmetika, logika (simulasi bit 8 putaran), intensitas.</p></div>
-<div class="c"><h3>3. Operasi ambang</h3><p>Global manual, Otsu, adaptive dengan integral image.</p></div>
-<div class="c"><h3>4. Histogram</h3><p>Stretching dan matching lewat tabel pemetaan (LUT).</p></div>
-<div class="c"><h3>5. Transformasi geometri</h3><p>Pemetaan balik pada citra 4×4 untuk empat transformasi.</p></div>
-<div class="c"><h3>6. Penapisan spasial</h3><p>Konvolusi dengan kernel Gaussian dan high-pass.</p></div>
-<div class="c"><h3>7. Pemampatan</h3><p>JPEG, RLE, dan Huffman beserta rasio dan PSNR.</p></div>
-</div></section>
+    /* ===== Dasar ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
 
-<section id="lain"><h2>Proyek kuliah lain</h2>
-<p class="sub">Rekam jejak dari tugas dan proyek selama kuliah.</p>
-<div class="gr">
-<div class="c"><h3>Sistem Manajemen Warnet</h3><p>Aplikasi JavaFX dengan pola MVC, dipresentasikan sebagai proyek kelompok.</p></div>
-<div class="c"><h3>Sistem Penyewaan Alat Camping</h3><p>Proyek PBO berbasis JavaFX MVC dengan pengujian model.</p></div>
-<div class="c"><h3>Redesain website Klinik Unila</h3><p>Proyek Interaksi Manusia Komputer: audit, riset pengguna, rancangan di Figma, dan laporan.</p></div>
-<div class="c"><h3>EcoPoint</h3><p>Rancangan aplikasi pengelolaan sampah berbasis poin: fitur, target pengguna, dan alur setor.</p></div>
-<div class="c"><h3>Lab jaringan PNETLab</h3><p>Topologi dengan MikroTik dan Debian, DNS BIND9, load balancer NGINX, Cacti, dan VPN.</p></div>
-<div class="c"><h3>Restorasi digital naskah kuno</h3><p>Laporan pengolahan citra: inversi, median, histogram equalization, dan analisis kontur karakter.</p></div>
-<div class="c"><h3>Simulasi manajemen memori dan disk</h3><p>Praktikum Sistem Operasi dengan C++: First-Fit/Best-Fit dan FCFS/SSTF.</p></div>
-</div></section>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
 
-<section id="skill"><h2>Keterampilan</h2>
-<span class="tag">JavaScript</span><span class="tag">HTML &amp; CSS</span><span class="tag">Java (JavaFX, MVC, PBO)</span><span class="tag">C++</span><span class="tag">Pengolahan citra digital</span><span class="tag">Algoritma dan flowchart</span><span class="tag">UI/UX (Figma)</span><span class="tag">Jaringan (MikroTik, BIND9, NGINX)</span><span class="tag">Dokumentasi dan video penjelasan</span></section>
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.65 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
 
-<section id="keg" hidden><h2>Prestasi, pelatihan, dan organisasi</h2><div class="gr" id="kg"></div></section>
-</main>
+    a {
+      color: var(--acc);
+    }
 
-<footer id="kontak"><div class="w"><b>Kontak</b><div id="ks" style="margin:6px 0 10px"></div>
-Portofolio ini dibuat dengan HTML, CSS, dan JavaScript. Demo dan proyek hanya untuk keperluan edukasi.</div></footer>
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
 
-<script>
-const P={nama:"Sefira Amelia Prucha",email:"",github:"",youtube:"",linkedin:"",repo:"",kegiatan:[]};
-const $=i=>document.getElementById(i);
-$("nm").textContent=P.nama;$("h1").textContent=P.nama;document.title="Portofolio – "+P.nama;
-const L=[["Email",P.email&&"mailto:"+P.email],["GitHub",P.github],["Repositori RadiaPrep",P.repo],["Video UAS",P.youtube],["LinkedIn",P.linkedin]].filter(x=>x[1]);
-$("ks").innerHTML=L.map(x=>'<a class="btn b2" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>').join("");
-if(P.kegiatan.length){$("keg").hidden=false;$("kg").innerHTML=P.kegiatan.map(k=>'<div class="c"><h3>'+k.judul+'</h3><p>'+k.ket+'</p></div>').join("")}
-const R=document.documentElement;try{const s=localStorage.getItem("th");if(s)R.dataset.theme=s}catch(e){}
-$("tg").onclick=()=>{const d=(R.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"light":"dark";R.dataset.theme=d;try{localStorage.setItem("th",d)}catch(e){}};
-const cv=$("cv"),cx=cv.getContext("2d");
-const gd=cx.createRadialGradient(160,100,10,160,100,160);gd.addColorStop(0,"#e8d9b0");gd.addColorStop(1,"#1d2a44");cx.fillStyle=gd;cx.fillRect(0,0,320,200);
-[[110,90,42,"#f5f0e0"],[215,112,30,"#3a4a6a"],[165,48,18,"#fff4d6"],[70,150,22,"#8fb8c8"]].forEach(([x,y,r,c])=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=c;cx.fill()});
-const base=cx.getImageData(0,0,320,200),NT={asli:"Citra asli tanpa pengolahan.",gray:"Y = 0,299R + 0,587G + 0,114B, lalu R = G = B = Y.",neg:"g = 255 − f pada setiap kanal.",bin:"g = 255 jika Y > T, selain itu 0. T mengikuti slider.",bri:"g = f + (T − 128), dipotong ke 0-255."};
-function run(){const m=$("md").value,t=+$("sl").value,o=cx.createImageData(320,200),s=base.data,d=o.data;$("sv").textContent=t;
-for(let i=0;i<s.length;i+=4){const r=s[i],g=s[i+1],b=s[i+2],y=.299*r+.587*g+.114*b;let v=[r,g,b];
-if(m=="gray")v=[y,y,y];else if(m=="neg")v=[255-r,255-g,255-b];else if(m=="bin"){const k=y>t?255:0;v=[k,k,k]}else if(m=="bri")v=[r+t-128,g+t-128,b+t-128];
-d[i]=v[0];d[i+1]=v[1];d[i+2]=v[2];d[i+3]=255}
-cx.putImageData(o,0,0);$("nt").textContent=NT[m]}
-$("md").onchange=run;$("sl").oninput=run;run();
-</script></body></html>
+    .w {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== Header dan navigasi ===== */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    header .w {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .lg {
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-right: auto;
+    }
+
+    nav {
+      display: flex;
+      gap: 4px 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--mut);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    nav a:hover {
+      color: var(--acc);
+    }
+
+    .tg {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 13px;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: var(--hero);
+      border-bottom: 1px solid var(--line);
+      padding: 56px 0 44px;
+    }
+
+    .eb {
+      color: var(--acc);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(30px, 6vw, 52px);
+      line-height: 1.08;
+      margin: 8px 0 14px;
+      letter-spacing: -.03em;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 60ch;
+      color: var(--mut);
+      font-size: 17px;
+      margin: 0 0 22px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 700;
+      text-decoration: none;
+      margin: 0 8px 8px 0;
+      border: 1px solid var(--acc);
+    }
+
+    .b1 {
+      background: var(--acc);
+      color: var(--ai);
+    }
+
+    .b2 {
+      color: var(--acc);
+    }
+
+    /* ===== Statistik ===== */
+    .st {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .st div {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .st b {
+      display: block;
+      font-size: 26px;
+      color: var(--acc);
+      line-height: 1.1;
+    }
+
+    .st span {
+      font-size: 12.5px;
+      color: var(--mut);
+    }
+
+    /* ===== Seksi, kartu, dan tag ===== */
+    section {
+      padding: 46px 0 6px;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin: 0 0 6px;
+      letter-spacing: -.02em;
+    }
+
+    .sub {
+      color: var(--mut);
+      margin: 0 0 20px;
+      max-width: 70ch;
+    }
+
+    .gr {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .c {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .c h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+
+    .c p {
+      margin: 0;
+      color: var(--mut);
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--acc);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 2px 10px;
+      margin: 0 6px 6px 0;
+    }
+
+    /* ===== Demo interaktif ===== */
+    .demo {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      margin: 0 0 4px;
+      color: var(--mut);
+    }
+
+    select,
+    input[type=range] {
+      width: 100%;
+      margin-bottom: 14px;
+      font: inherit;
+      accent-color: var(--acc);
+    }
+
+    select {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+    }
+
+    #nt {
+      font-size: 13.5px;
+      color: var(--mut);
+      margin: 0;
+    }
+
+    /* ===== Tabel ===== */
+    .tw {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 420px;
+      background: var(--card);
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--hero);
+    }
+
+    ul.k {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--mut);
+      font-size: 13.5px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--line);
+      padding: 24px 0 30px;
+      color: var(--mut);
+      font-size: 13.5px;
+    }
+
+    /* ===== Responsif ===== */
+    @media (max-width: 700px) {
+      .demo {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding: 38px 0 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="w">
+      <span class="lg" id="nm"></span>
+      <nav>
+        <a href="#proyek">Proyek</a>
+        <a href="#demo">Demo</a>
+        <a href="#analisis">Analisis</a>
+        <a href="#flow">Flowgorithm</a>
+        <a href="#lain">Proyek lain</a>
+        <a href="#skill">Keterampilan</a>
+      </nav>
+      <button class="tg" id="tg" type="button" aria-label="Ganti tema">Tema</button>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <div class="w">
+      <div class="eb">Portofolio mahasiswa · Ilmu Komputer · Universitas Lampung</div>
+      <h1 id="h1"></h1>
+      <p>Mahasiswa semester 3 yang suka membangun aplikasi, memahami algoritma di baliknya, lalu mendokumentasikan prosesnya lewat kode, flowchart, dan video.</p>
+      <a class="btn b1" href="#proyek">Lihat proyek unggulan</a><a class="btn b2" href="#kontak">Kontak</a>
+      <div class="st">
+        <div><b>9</b><span>kategori pengolahan citra</span></div>
+        <div><b>30</b><span>metode di satu aplikasi</span></div>
+        <div><b>7</b><span>flowchart disimulasikan di Flowgorithm</span></div>
+        <div><b>0</b><span>library pengolah citra dipakai</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="w">
+
+    <!-- ===== Proyek unggulan ===== -->
+    <section id="proyek">
+      <h2>Proyek unggulan: RadiaPrep</h2>
+      <p class="sub">Aplikasi web pengolahan citra digital untuk UAS Pengolahan Citra Digital 2026, dikerjakan secara mandiri. Berawal dari proyek UAP kelompok untuk pra-pemrosesan citra rontgen, lalu dikembangkan menjadi aplikasi lengkap. Pengguna bisa mengunggah citra sendiri atau memakai citra contoh, memilih metode dan parameter, lalu melihat hasil, histogram, dan keterangan metode secara langsung. Hanya untuk edukasi, bukan alat diagnosis.</p>
+      <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Vanilla JavaScript</span><span class="tag">Canvas API</span><span class="tag">ImageData</span><span class="tag">Flowgorithm</span><span class="tag">Tanpa OpenCV/Jimp/CamanJS</span>
+      <div class="gr" style="margin-top:12px">
+        <div class="c">
+          <h3>Konversi warna</h3>
+          <p>Grayscale, biner (manual dan Otsu), HSV, YCbCr.</p>
+        </div>
+        <div class="c">
+          <h3>Operasi aritmetika</h3>
+          <p>Penjumlahan, pengurangan, perkalian, pembagian dua citra.</p>
+        </div>
+        <div class="c">
+          <h3>Operasi logika</h3>
+          <p>AND, OR, XOR, NOT, termasuk penggunaan citra biner sebagai masker.</p>
+        </div>
+        <div class="c">
+          <h3>Operasi intensitas dan ambang</h3>
+          <p>Brightness, contrast, negative; ambang global dan adaptive berbasis integral image.</p>
+        </div>
+        <div class="c">
+          <h3>Histogram</h3>
+          <p>Tampilan grayscale, RGB, normalisasi; stretching dan matching.</p>
+        </div>
+        <div class="c">
+          <h3>Transformasi geometri</h3>
+          <p>Translasi, rotasi, scaling, flipping dengan pemetaan balik.</p>
+        </div>
+        <div class="c">
+          <h3>Penapisan spasial</h3>
+          <p>Gaussian (low-pass) dan high-pass sharpening, dengan Mean dan Box sebagai pembanding.</p>
+        </div>
+        <div class="c">
+          <h3>Bonus pemampatan</h3>
+          <p>JPEG (DCT dan kuantisasi) dibandingkan dengan RLE dan Huffman.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Demo interaktif ===== -->
+    <section id="demo">
+      <h2>Coba langsung</h2>
+      <p class="sub">Demo kecil dengan citra buatan (tanpa berkas luar). Rumusnya sama dengan yang dipakai di RadiaPrep.</p>
+      <div class="demo">
+        <canvas id="cv" width="320" height="200" aria-label="Citra demo"></canvas>
+        <div>
+          <label for="md">Metode</label>
+          <select id="md">
+            <option value="asli">Citra asli</option>
+            <option value="gray">Grayscale</option>
+            <option value="neg">Image negative</option>
+            <option value="bin">Biner (ambang manual)</option>
+            <option value="bri">Brightness</option>
+          </select>
+          <label for="sl">Nilai parameter: <span id="sv">128</span></label>
+          <input type="range" id="sl" min="0" max="255" value="128">
+          <p id="nt"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Analisis dan temuan ===== -->
+    <section id="analisis">
+      <h2>Analisis dan temuan</h2>
+      <p class="sub">Selain membangun, saya menguji algoritma terhadap teori. Berikut temuan dari menganalisis kode RadiaPrep.</p>
+      <div class="gr">
+        <div class="c">
+          <h3>Galat skala DCT</h3>
+          <p>Basis DCT berskala √2 terlalu besar sehingga rekonstruksi 4 kali lebih kontras dan PSNR hanya sekitar 12 dB. Setelah skala diperbaiki, PSNR turun wajar seiring kualitas.</p>
+        </div>
+        <div class="c">
+          <h3>Persentil 0 pada stretching</h3>
+          <p>Pencarian batas bawah dengan <code>findIndex</code> selalu jatuh di level 0, jadi pada persentil 0 hanya batas atas yang mengikuti nilai maksimum.</p>
+        </div>
+        <div class="c">
+          <h3>Histogram normalisasi</h3>
+          <p>Bentuk kurva sama dengan grayscale; yang berubah hanya skala sumbu tegak menjadi peluang p(i) = h(i)/N.</p>
+        </div>
+        <div class="c">
+          <h3>Verifikasi simulasi</h3>
+          <p>Hasil program Flowgorithm dicocokkan dengan fungsi di kode, misalnya Otsu memilih T=2 dan matching memetakan level ke [1, 3, 3, 3].</p>
+        </div>
+      </div>
+
+      <h3 style="margin:24px 0 8px">Contoh pengujian kompresi JPEG (satu blok 8×8)</h3>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Kualitas</th>
+              <th>Koefisien nol</th>
+              <th>PSNR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>95</td>
+              <td>30 dari 64</td>
+              <td>44,7 dB</td>
+            </tr>
+            <tr>
+              <td>50</td>
+              <td>54 dari 64</td>
+              <td>30,7 dB</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>60 dari 64</td>
+              <td>27,5 dB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin-top:8px">Makin rendah kualitas, makin banyak koefisien menjadi nol dan makin rendah PSNR.</p>
+    </section>
+
+    <!-- ===== Flowchart ===== -->
+    <section id="flow">
+      <h2>Flowchart yang disimulasikan</h2>
+      <p class="sub">Setiap metode dijelaskan dengan flowchart, lalu disimulasikan per langkah di Flowgorithm pada data kecil agar hasilnya bisa dicocokkan dengan hitungan tangan.</p>
+      <div class="gr">
+        <div class="c">
+          <h3>1. Konversi warna</h3>
+          <p>Grayscale, biner Manual/Otsu, HSV, YCbCr.</p>
+        </div>
+        <div class="c">
+          <h3>2. Operasi piksel</h3>
+          <p>Aritmetika, logika (simulasi bit 8 putaran), intensitas.</p>
+        </div>
+        <div class="c">
+          <h3>3. Operasi ambang</h3>
+          <p>Global manual, Otsu, adaptive dengan integral image.</p>
+        </div>
+        <div class="c">
+          <h3>4. Histogram</h3>
+          <p>Stretching dan matching lewat tabel pemetaan (LUT).</p>
+        </div>
+        <div class="c">
+          <h3>5. Transformasi geometri</h3>
+          <p>Pemetaan balik pada citra 4×4 untuk empat transformasi.</p>
+        </div>
+        <div class="c">
+          <h3>6. Penapisan spasial</h3>
+          <p>Konvolusi dengan kernel Gaussian dan high-pass.</p>
+        </div>
+        <div class="c">
+          <h3>7. Pemampatan</h3>
+          <p>JPEG, RLE, dan Huffman beserta rasio dan PSNR.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Proyek kuliah lain ===== -->
+    <section id="lain">
+      <h2>Proyek kuliah lain</h2>
+      <p class="sub">Rekam jejak dari tugas dan proyek selama kuliah.</p>
+      <div class="gr">
+        <div class="c">
+          <h3>Sistem Manajemen Warnet</h3>
+          <p>Aplikasi JavaFX dengan pola MVC, dipresentasikan sebagai proyek kelompok.</p>
+        </div>
+        <div class="c">
+          <h3>Sistem Penyewaan Alat Camping</h3>
+          <p>Proyek PBO berbasis JavaFX MVC dengan pengujian model.</p>
+        </div>
+        <div class="c">
+          <h3>Redesain website Klinik Unila</h3>
+          <p>Proyek Interaksi Manusia Komputer: audit, riset pengguna, rancangan di Figma, dan laporan.</p>
+        </div>
+        <div class="c">
+          <h3>EcoPoint</h3>
+          <p>Rancangan aplikasi pengelolaan sampah berbasis poin: fitur, target pengguna, dan alur setor.</p>
+        </div>
+        <div class="c">
+          <h3>Lab jaringan PNETLab</h3>
+          <p>Topologi dengan MikroTik dan Debian, DNS BIND9, load balancer NGINX, Cacti, dan VPN.</p>
+        </div>
+        <div class="c">
+          <h3>Restorasi digital naskah kuno</h3>
+          <p>Laporan pengolahan citra: inversi, median, histogram equalization, dan analisis kontur karakter.</p>
+        </div>
+        <div class="c">
+          <h3>Simulasi manajemen memori dan disk</h3>
+          <p>Praktikum Sistem Operasi dengan C++: First-Fit/Best-Fit dan FCFS/SSTF.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Keterampilan ===== -->
+    <section id="skill">
+      <h2>Keterampilan</h2>
+      <span class="tag">JavaScript</span><span class="tag">HTML &amp; CSS</span><span class="tag">Java (JavaFX, MVC, PBO)</span><span class="tag">C++</span><span class="tag">Pengolahan citra digital</span><span class="tag">Algoritma dan flowchart</span><span class="tag">UI/UX (Figma)</span><span class="tag">Jaringan (MikroTik, BIND9, NGINX)</span><span class="tag">Dokumentasi dan video penjelasan</span>
+    </section>
+
+    <!-- ===== Prestasi, pelatihan, organisasi (tampil jika data kegiatan terisi) ===== -->
+    <section id="keg" hidden>
+      <h2>Prestasi, pelatihan, dan organisasi</h2>
+      <div class="gr" id="kg"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer / Kontak ===== -->
+  <footer id="kontak">
+    <div class="w">
+      <b>Kontak</b>
+      <div id="ks" style="margin:6px 0 10px"></div>
+      Portofolio ini dibuat dengan HTML, CSS, dan JavaScript. Demo dan proyek hanya untuk keperluan edukasi.
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Data pribadi dan kontak ===== */
+    const P = {
+      nama: "Sefira Amelia Prucha",
+      email: "sefiraameliaprucha@gmail.com",
+      github: "https://github.com/sefiraameliaprucha",
+      youtube: "",
+      linkedin: "",
+      repo: "https://github.com/sefiraameliaprucha/portopcd",
+      kegiatan: []
+    };
+
+    const $ = i => document.getElementById(i);
+
+    $("nm").textContent = P.nama;
+    $("h1").textContent = P.nama;
+    document.title = "Portofolio – " + P.nama;
+
+    /* ===== Tombol kontak ===== */
+    const L = [
+      ["Email", P.email && "mailto:" + P.email],
+      ["GitHub", P.github],
+      ["Repositori RadiaPrep", P.repo],
+      ["Video UAS", P.youtube],
+      ["LinkedIn", P.linkedin]
+    ].filter(x => x[1]);
+
+    $("ks").innerHTML = L.map(x =>
+      '<a class="btn b2" href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>'
+    ).join("");
+
+    /* ===== Bagian kegiatan ===== */
+    if (P.kegiatan.length) {
+      $("keg").hidden = false;
+      $("kg").innerHTML = P.kegiatan.map(k =>
+        '<div class="c"><h3>' + k.judul + '</h3><p>' + k.ket + '</p></div>'
+      ).join("");
+    }
+
+    /* ===== Tema gelap / terang ===== */
+    const R = document.documentElement;
+
+    try {
+      const s = localStorage.getItem("th");
+      if (s) R.dataset.theme = s;
+    } catch (e) { }
+
+    $("tg").onclick = () => {
+      const d = (R.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light")) == "dark"
+        ? "light"
+        : "dark";
+      R.dataset.theme = d;
+      try {
+        localStorage.setItem("th", d);
+      } catch (e) { }
+    };
+
+    /* ===== Demo pengolahan citra: gambar dasar ===== */
+    const cv = $("cv"),
+      cx = cv.getContext("2d");
+
+    const gd = cx.createRadialGradient(160, 100, 10, 160, 100, 160);
+    gd.addColorStop(0, "#e8d9b0");
+    gd.addColorStop(1, "#1d2a44");
+    cx.fillStyle = gd;
+    cx.fillRect(0, 0, 320, 200);
+
+    [
+      [110, 90, 42, "#f5f0e0"],
+      [215, 112, 30, "#3a4a6a"],
+      [165, 48, 18, "#fff4d6"],
+      [70, 150, 22, "#8fb8c8"]
+    ].forEach(([x, y, r, c]) => {
+      cx.beginPath();
+      cx.arc(x, y, r, 0, 7);
+      cx.fillStyle = c;
+      cx.fill();
+    });
+
+    const base = cx.getImageData(0, 0, 320, 200),
+      NT = {
+        asli: "Citra asli tanpa pengolahan.",
+        gray: "Y = 0,299R + 0,587G + 0,114B, lalu R = G = B = Y.",
+        neg: "g = 255 − f pada setiap kanal.",
+        bin: "g = 255 jika Y > T, selain itu 0. T mengikuti slider.",
+        bri: "g = f + (T − 128), dipotong ke 0-255."
+      };
+
+    /* ===== Demo pengolahan citra: proses sesuai metode ===== */
+    function run() {
+      const m = $("md").value,
+        t = +$("sl").value,
+        o = cx.createImageData(320, 200),
+        s = base.data,
+        d = o.data;
+
+      $("sv").textContent = t;
+
+      for (let i = 0; i < s.length; i += 4) {
+        const r = s[i],
+          g = s[i + 1],
+          b = s[i + 2],
+          y = .299 * r + .587 * g + .114 * b;
+        let v = [r, g, b];
+
+        if (m == "gray") {
+          v = [y, y, y];
+        } else if (m == "neg") {
+          v = [255 - r, 255 - g, 255 - b];
+        } else if (m == "bin") {
+          const k = y > t ? 255 : 0;
+          v = [k, k, k];
+        } else if (m == "bri") {
+          v = [r + t - 128, g + t - 128, b + t - 128];
+        }
+
+        d[i] = v[0];
+        d[i + 1] = v[1];
+        d[i + 2] = v[2];
+        d[i + 3] = 255;
+      }
+
+      cx.putImageData(o, 0, 0);
+      $("nt").textContent = NT[m];
+    }
+
+    $("md").onchange = run;
+    $("sl").oninput = run;
+    run();
+  </script>
+</body>
+
+</html>
